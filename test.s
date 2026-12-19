@@ -19,10 +19,14 @@ _main:
     sta $FFCB              ; Enable sim65 tracing
 
     ; First experiment: what happens when we add 255 and 1?
-    lda #255
+    lda i_low
     clc
-    adc #1
+    adc j_low
     sta result_low
+
+    lda i_high
+    adc j_high
+    sta result_high
 
     ; TODO: Replace the four instructions above with a program
     ; that adds the 16-bit numbers i and j.
